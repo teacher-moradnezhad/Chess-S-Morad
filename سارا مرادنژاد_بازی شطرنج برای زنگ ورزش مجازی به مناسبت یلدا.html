@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>♟️ شطرنج یلدایی | سبز و قرمز</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#2e7d32; --green-d:#1b5e20; --green-l:#66bb6a;
+    --red:#c62828; --red-d:#8e0000; --red-l:#ef5350;
+    --gold:#ffd700; --cream:#fff8e1; --ink:#2b0f1c;
+    --light-sq:#fdf6e3; --dark-sq:#8d6e63;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:'Vazirmatn',Tahoma,sans-serif; color:var(--cream);
+    background:
+      radial-gradient(circle at 15% 15%, rgba(255,215,0,.25), transparent 30%),
+      radial-gradient(circle at 85% 20%, rgba(230,57,70,.35), transparent 35%),
+      radial-gradient(circle at 50% 95%, rgba(46,125,50,.4), transparent 40%),
+      linear-gradient(160deg,#0d1b4c 0%,#3a0d14 45%,#1a237e 100%);
+    min-height:100vh; overflow-x:hidden;
+  }
+  button{font:inherit; cursor:pointer}
+  button:disabled{cursor:not-allowed; opacity:.5}
+  :focus-visible{outline:4px solid var(--gold); outline-offset:3px}
+  [hidden]{display:none !important;}
+
+  /* ===== پس‌زمینه ===== */
+  .bg{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+  .bg .moon{
+    position:absolute; top:3%; left:50%; transform:translateX(-50%);
+    width:90px; height:90px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fff8e1,#ffd700 65%,#ffb300);
+    box-shadow:0 0 40px rgba(255,215,0,.7), 0 0 90px rgba(255,215,0,.4);
+    animation:moonPulse 5s ease-in-out infinite;
+  }
+  @keyframes moonPulse{50%{box-shadow:0 0 70px rgba(255,215,0,.95), 0 0 140px rgba(255,215,0,.55);}}
+  .bg .star{position:absolute; color:#fff; opacity:.7; animation:twinkle 3s ease-in-out infinite;}
+  .bg .star:nth-child(2){top:5%; left:8%;}
+  .bg .star:nth-child(3){top:12%; right:10%; animation-delay:.8s;}
+  .bg .star:nth-child(4){top:24%; left:46%; animation-delay:1.4s;}
+  .bg .star:nth-child(5){top:38%; right:4%; animation-delay:2s;}
+  .bg .star:nth-child(6){top:62%; left:5%; animation-delay:.5s;}
+  .bg .star:nth-child(7){bottom:6%; right:8%; animation-delay:1.2s;}
+  .bg .star:nth-child(8){top:52%; left:30%; animation-delay:1.8s;}
+  @keyframes twinkle{0%,100%{opacity:.3;transform:scale(1);}50%{opacity:1;transform:scale(1.3);}}
+  .bg .snowflake{position:absolute; color:#fff; opacity:.4; font-size:1.1rem; animation:fall 8s linear infinite;}
+  .bg .snowflake:nth-child(9){left:15%; animation-delay:0s;}
+  .bg .snowflake:nth-child(10){left:45%; animation-delay:3s;}
+  .bg .snowflake:nth-child(11){left:75%; animation-delay:6s;}
+  .bg .snowflake:nth-child(12){left:90%; animation-delay:1.5s;}
+  @keyframes fall{
+    0%{top:-5%; opacity:0;}
+    10%{opacity:.4;}
+    90%{opacity:.4;}
+    100%{top:105%; opacity:0;}
+  }
+
+  .shell{position:relative; z-index:2; padding:12px; max-width:1150px; margin:auto;}
+  .topbar{display:flex; justify-content:space-between; align-items:center; padding:4px 6px 12px; flex-wrap:wrap; gap:8px;}
+  .brand{font-family:'Noto Nastaliq Urdu',cursive; color:var(--gold); font-size:1.3rem; text-shadow:0 2px 0 #8e0000,0 4px 6px rgba(0,0,0,.4);}
+  .teacher{
+    background:linear-gradient(90deg,#ffd700,#ff8a80,#e63946,#66bb6a,#ffd700);
+    background-size:300% 300%; animation:grad 6s linear infinite;
+    padding:5px 16px; border-radius:50px; font-weight:900; color:#3a0d14;
+    font-family:'Noto Nastaliq Urdu',cursive; font-size:.95rem;
+    box-shadow:0 0 14px rgba(255,215,0,.8);
+  }
+  @keyframes grad{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+
+  .surface{
+    background:rgba(255,248,225,.97); border:3px solid var(--gold);
+    border-radius:22px; color:var(--ink);
+    box-shadow:0 16px 50px rgba(0,0,0,.5), inset 0 0 20px rgba(255,215,0,.15);
+  }
+  .panel{padding:18px;}
+  h1,h2,h3{font-family:'Noto Nastaliq Urdu',cursive; color:var(--red-d); margin:0;}
+
+  .btn{
+    border:none; border-radius:14px; padding:10px 20px; font-weight:800; font-size:.9rem;
+    transition:transform .15s;
+  }
+  .btn:active{transform:translateY(2px);}
+  .btn-primary{background:linear-gradient(135deg,var(--red),var(--red-d)); color:#fff; box-shadow:0 5px 0 #5d0000;}
+  .btn-green{background:linear-gradient(135deg,var(--green),var(--green-d)); color:#fff; box-shadow:0 5px 0 #0d3310;}
+  .btn-light{background:#fff5e1; color:#5d1f2b; border:2px solid #ffd700;}
+  .btn-gold{background:linear-gradient(135deg,#ffd700,#ffb300); color:#3a0d14; box-shadow:0 5px 0 #8a6600;}
+
+  /* ===== صفحه شروع ===== */
+  .start-wrap{max-width:680px; margin:0 auto;}
+  .start-wrap h1{font-size:1.9rem; text-align:center; margin-bottom:8px;}
+
+  /* کاراکترهای یلدا با پیام تبریک */
+  .yald-greet{
+    display:flex; justify-content:center; align-items:flex-end; gap:10px;
+    margin-bottom:14px; position:relative; padding:10px 0;
+  }
+  .yald-char{position:relative; display:flex; flex-direction:column; align-items:center;}
+  .yald-char svg{width:130px; height:150px; filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));}
+  .yald-char.pomegranate svg{animation:bobA 3s ease-in-out infinite;}
+  .yald-char.watermelon svg{animation:bobB 3s ease-in-out infinite; animation-delay:.5s;}
+  @keyframes bobA{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-8px) rotate(3deg);}}
+  @keyframes bobB{0%,100%{transform:translateY(0) rotate(3deg);}50%{transform:translateY(-8px) rotate(-3deg);}}
+  .speech{
+    background:#fffdf5; border:2px solid var(--gold); border-radius:18px;
+    padding:8px 14px; font-weight:800; font-size:.85rem; color:var(--red-d);
+    font-family:'Noto Nastaliq Urdu',cursive; line-height:1.6;
+    position:relative; margin-bottom:6px; text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,.2);
+    animation:speechPop 4s ease-in-out infinite;
+    max-width:180px;
+  }
+  .speech::after{
+    content:""; position:absolute; bottom:-10px; left:50%; transform:translateX(-50%);
+    width:0; height:0; border-left:10px solid transparent;
+    border-right:10px solid transparent; border-top:12px solid var(--gold);
+  }
+  @keyframes speechPop{0%,100%{transform:scale(1);}50%{transform:scale(1.04);}}
+
+  .start-wrap p{text-align:center; font-weight:600; color:#5d1f2b; line-height:2; margin:6px 0;}
+  .opt-group{margin-top:14px;}
+  .opt-group .label{font-weight:800; font-size:.95rem; color:var(--red-d); margin-bottom:8px;}
+  .opt-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .opt-btn{
+    padding:10px 18px; border-radius:14px; border:2px solid var(--gold);
+    background:#fff5e1; color:#5d1f2b; font-weight:800; font-size:.92rem;
+    transition:all .15s;
+  }
+  .opt-btn:hover{background:#fff3cd;}
+  .opt-btn.selected{background:linear-gradient(135deg,var(--red-l),var(--red)); color:#fff; border-color:var(--red-d);}
+  .opt-btn.green.selected{background:linear-gradient(135deg,var(--green-l),var(--green)); border-color:var(--green-d);}
+  .color-swatch{display:inline-block; width:14px; height:14px; border-radius:50%; margin-left:6px; vertical-align:middle; border:2px solid #fff;}
+
+  .start-actions{display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;}
+  .start-actions .btn{flex:1; min-width:140px; padding:13px; font-size:.95rem;}
+
+  /* ===== صفحه بازی ===== */
+  .game-layout{display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:14px; align-items:start;}
+  .board-wrap{
+    padding:10px;
+    background:linear-gradient(160deg,#5d4037,#3e2723);
+    border-radius:18px; border:3px solid var(--gold);
+    box-shadow:0 10px 28px rgba(0,0,0,.5), inset 0 0 30px rgba(0,0,0,.4);
+    display:flex; justify-content:center; position:relative;
+  }
+  .board{
+    width:100%; max-width:620px; aspect-ratio:1;
+    display:grid; grid-template-columns:repeat(8,1fr); grid-template-rows:repeat(8,1fr);
+    border:3px solid var(--gold); border-radius:10px;
+    overflow:hidden; direction:ltr;
+    box-shadow:0 8px 20px rgba(0,0,0,.5);
+  }
+  .cell{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; transition:background .15s;
+    min-width:0; min-height:0;
+  }
+  .cell.light{background:var(--light-sq);}
+  .cell.dark{background:var(--dark-sq);}
+  .cell.selected{
+    box-shadow:inset 0 0 0 4px var(--gold);
+    background:rgba(255,215,0,.35) !important;
+  }
+  .cell.selected.dark{background:rgba(255,215,0,.45) !important;}
+  .cell.last-move{box-shadow:inset 0 0 0 3px rgba(255,215,0,.55);}
+  .cell.legal-target::after{
+    content:""; position:absolute; width:30%; height:30%; border-radius:50%;
+    background:rgba(46,125,50,.7); box-shadow:0 0 10px rgba(46,125,50,.95);
+    pointer-events:none;
+    animation:pulseDot 1.4s ease-in-out infinite;
+  }
+  .cell.legal-target.occupied::after{
+    width:88%; height:88%; background:transparent;
+    border:4px solid rgba(198,40,40,.85); border-radius:50%;
+    box-shadow:0 0 14px rgba(198,40,40,.95);
+    animation:none;
+  }
+  @keyframes pulseDot{50%{transform:scale(1.2); opacity:.85;}}
+  .cell.in-check{
+    background:radial-gradient(circle, #ffcdd2, #ef5350) !important;
+    animation:checkPulse .9s ease-in-out infinite;
+  }
+  @keyframes checkPulse{50%{box-shadow:inset 0 0 24px rgba(198,40,40,.95);}}
+  .cell .piece-svg{
+    width:94%; height:94%; pointer-events:none;
+    filter:drop-shadow(0 3px 3px rgba(0,0,0,.5));
+  }
+  .cell .coord{
+    position:absolute; font-size:.6rem; font-weight:900;
+    color:rgba(0,0,0,.5);
+    pointer-events:none;
+  }
+  .cell .coord.file{bottom:1px; right:2px;}
+  .cell .coord.rank{top:1px; left:2px;}
+  .cell.dark .coord{color:rgba(255,255,255,.7);}
+
+  /* سایدبار */
+  .sidebar{padding:14px; display:flex; flex-direction:column; gap:10px; min-height:100%;}
+  .turn-box{
+    text-align:center; padding:10px; border-radius:14px;
+    background:#fffdf5; border:2px solid #ffd700; font-weight:800;
+  }
+  .turn-box .turn-name{font-family:'Noto Nastaliq Urdu',cursive; font-size:1.1rem; color:var(--red-d);}
+  .turn-box .status{font-size:.85rem; color:#7445b4; margin-top:4px; min-height:18px; font-weight:700;}
+  .turn-box .mode-info{font-size:.72rem; color:#888; margin-top:6px; line-height:1.5;}
+  .turn-box .side-note{font-size:.7rem; color:var(--green-d); margin-top:4px; font-weight:800;}
+
+  /* مینی کاراکترها در سایدبار */
+  .mini-chars{
+    display:flex; justify-content:space-around; align-items:center;
+    padding:6px; background:#fffdf5; border-radius:12px; border:2px solid #ffd700;
+  }
+  .mini-char{text-align:center;}
+  .mini-char svg{width:50px; height:60px; display:block; margin:0 auto;}
+  .mini-char .label{font-size:.7rem; font-weight:900; margin-top:2px; color:var(--red-d);}
+
+  .move-list{
+    flex:1; min-height:80px; max-height:220px; overflow-y:auto;
+    background:#fffdf5; border-radius:12px; padding:8px 10px;
+    border:2px solid #e5d6ff; font-size:.82rem; font-weight:700;
+    direction:ltr; text-align:left;
+  }
+  .move-item{padding:3px 4px; border-bottom:1px dashed #eee; color:#5d1f2b;}
+  .move-item:last-child{border-bottom:none;}
+  .move-item.white{color:var(--green-d);}
+  .move-item.black{color:var(--red-d);}
+
+  .controls{display:flex; gap:6px; flex-wrap:wrap;}
+  .controls .btn{flex:1; min-width:70px; padding:8px 10px; font-size:.78rem;}
+
+  /* ===== مودال‌ها ===== */
+  .overlay{
+    position:fixed; inset:0; background:rgba(13,27,76,.88);
+    z-index:30; display:flex; align-items:center; justify-content:center;
+    padding:16px; overflow-y:auto; backdrop-filter:blur(4px);
+  }
+  .dialog{
+    background:linear-gradient(160deg,#fffafd,#fff3e0);
+    border:3px solid var(--gold); border-radius:22px;
+    width:min(100%,520px); padding:22px; color:var(--ink);
+    box-shadow:0 20px 60px rgba(0,0,0,.7), inset 0 0 30px rgba(255,215,0,.15);
+    text-align:center; max-height:92vh; overflow-y:auto;
+  }
+  .dialog h2{font-size:1.3rem; margin-bottom:10px;}
+  .dialog p{font-weight:700; color:#5d1f2b; line-height:1.8;}
+  .result-icon{font-size:3.5rem; margin-bottom:6px;}
+
+  .promo-options{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px;}
+  .promo-options button{
+    padding:10px; border-radius:14px; border:2px solid var(--gold);
+    background:#fffdf5; cursor:pointer; transition:all .15s;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .promo-options button:hover{background:#fff3cd; transform:translateY(-2px);}
+  .promo-options button svg{width:58px; height:58px;}
+
+  /* ===== گردونه فال حافظ ===== */
+  .fortune-wrap{
+    background:linear-gradient(160deg,#0d1b4c,#8e0000 60%,#2e7d32);
+    border-radius:22px; padding:16px; text-align:center; color:#fff;
+    border:3px solid var(--gold); margin-top:10px;
+  }
+  .fortune-title{
+    font-family:'Noto Nastaliq Urdu',cursive; color:var(--gold); font-size:1.25rem;
+    margin-bottom:6px;
+  }
+  .wheel-container{position:relative; width:min(320px,80vw); aspect-ratio:1; margin:12px auto;}
+  .wheel{
+    position:relative; width:100%; height:100%; border-radius:50%;
+    background:conic-gradient(from 0deg,
+      #c62828 0deg 36deg, #2e7d32 36deg 72deg,
+      #f9a825 72deg 108deg, #fafafa 108deg 144deg,
+      #c62828 144deg 180deg, #2e7d32 180deg 216deg,
+      #f9a825 216deg 252deg, #fafafa 252deg 288deg,
+      #c62828 288deg 324deg, #2e7d32 324deg 360deg);
+    border:5px solid var(--gold);
+    box-shadow:0 10px 30px rgba(0,0,0,.5), inset 0 0 30px rgba(0,0,0,.4);
+    transition:transform 3.6s cubic-bezier(.17,.67,.35,1);
+  }
+  .wheel::before{content:""; position:absolute; inset:8px; border-radius:50%; border:2px dashed rgba(255,215,0,.5);}
+  .wheel-num{
+    position:absolute; width:32px; height:32px; border-radius:50%;
+    background:radial-gradient(circle,#fff8e1,#ffd700); border:2px solid var(--red-d);
+    display:grid; place-items:center; font-weight:900; color:var(--red-d);
+    font-family:'Noto Nastaliq Urdu',cursive; font-size:1rem;
+    top:50%; left:50%; transform-origin:0 0;
+    box-shadow:0 2px 6px rgba(0,0,0,.5); z-index:3;
+  }
+  .wheel-center{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:74px; height:74px; border-radius:50%;
+    background:radial-gradient(circle,#fff8e1,#ffd700);
+    border:3px solid var(--red); display:grid; place-items:center;
+    font-family:'Noto Nastaliq Urdu',cursive; color:var(--red-d);
+    font-weight:900; font-size:.8rem; text-align:center; line-height:1.3;
+    padding:6px; z-index:4; box-shadow:0 4px 12px rgba(0,0,0,.5);
+  }
+  .wheel-pointer{
+    position:absolute; top:-8px; left:50%; transform:translateX(-50%);
+    width:0; height:0;
+    border-left:13px solid transparent; border-right:13px solid transparent;
+    border-top:24px solid var(--gold);
+    z-index:5; filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));
+  }
+  .spin-btn{
+    background:linear-gradient(135deg,#ffd700,#ffb300); color:#8e0000;
+    border:none; border-radius:14px; padding:10px 24px; font-size:1rem;
+    font-weight:900; font-family:'Noto Nastaliq Urdu',cursive;
+    box-shadow:0 6px 0 #8a6600; cursor:pointer;
+  }
+  .spin-btn:active{transform:translateY(4px); box-shadow:0 2px 0 #8a6600;}
+  .spin-btn:disabled{opacity:.5; cursor:not-allowed;}
+  .hafez-result{
+    background:rgba(255,248,225,.95); color:#3e2723; border-radius:14px;
+    padding:12px; margin:12px auto 0; max-width:460px; border:3px solid var(--gold);
+    text-align:right;
+  }
+  .hafez-result h3{
+    font-family:'Noto Nastaliq Urdu',cursive; color:var(--red-d); font-size:1rem;
+    margin-bottom:6px; text-align:center;
+  }
+  .hafez-result .verse{
+    font-family:'Noto Nastaliq Urdu',cursive; font-size:.9rem; line-height:2.2;
+    text-align:center; color:#4e342e;
+  }
+  .hafez-result .meaning{
+    font-size:.8rem; color:#5d4037; text-align:center; margin-top:8px; line-height:1.8;
+  }
+
+  @media(max-width:800px){
+    .game-layout{grid-template-columns:1fr;}
+    .board{max-width:100%;}
+  }
+  @media(max-width:560px){
+    .shell{padding:8px;}
+    .board-wrap{padding:5px;}
+    .board{max-width:100%;}
+    .move-list{max-height:120px;}
+    .start-wrap h1{font-size:1.4rem;}
+    .cell .coord{font-size:.45rem;}
+    .yald-char svg{width:90px; height:105px;}
+    .speech{font-size:.72rem; padding:6px 10px;}
+    .wheel-num{width:26px; height:26px; font-size:.8rem;}
+    .wheel-center{width:60px; height:60px; font-size:.7rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg">
+  <div class="moon"></div>
+  <span class="star">✦</span><span class="star">✧</span><span class="star">✦</span>
+  <span class="star">✧</span><span class="star">✦</span><span class="star">✧</span>
+  <span class="star">✦</span>
+  <span class="snowflake">❄</span><span class="snowflake">❄</span>
+  <span class="snowflake">❄</span><span class="snowflake">❄</span>
+</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs id="pieceDefs"></defs>
+</svg>
+
+<div class="shell">
+  <header class="topbar">
+    <span class="brand">♟️ شطرنج یلدایی ✨</span>
+    <span class="teacher">آموزگار: سارا مرادنژاد</span>
+  </header>
+
+  <!-- ===== صفحه شروع ===== -->
+  <section id="start-view">
+    <div class="surface panel start-wrap">
+      <h1>♟️ شطرنج یلدایی</h1>
+
+      <!-- کاراکترهای یلدا با پیام تبریک -->
+      <div class="yald-greet">
+        <div class="yald-char watermelon">
+          <div class="speech">شب یلدا مبارک! 🍉<br>من تیم سبزم!</div>
+          <svg viewBox="0 0 240 200" aria-hidden="true">
+            <defs>
+              <radialGradient id="wmelonFlesh" cx="50%" cy="60%" r="60%">
+                <stop offset="0%" stop-color="#ff8a80"/>
+                <stop offset="80%" stop-color="#e63946"/>
+                <stop offset="100%" stop-color="#b71c1c"/>
+              </radialGradient>
+            </defs>
+            <path d="M 15 145 Q 15 25 120 25 Q 225 25 225 145 Z" fill="#1b5e20"/>
+            <path d="M 25 145 Q 25 35 120 35 Q 215 35 215 145 Z" fill="#2e7d32"/>
+            <path d="M 38 145 Q 38 48 120 48 Q 202 48 202 145 Z" fill="#66bb6a"/>
+            <path d="M 50 145 Q 50 60 120 60 Q 190 60 190 145 Z" fill="url(#wmelonFlesh)"/>
+            <ellipse cx="90" cy="105" rx="4" ry="7" fill="#2c1810" transform="rotate(-20 90 105)"/>
+            <ellipse cx="150" cy="105" rx="4" ry="7" fill="#2c1810" transform="rotate(20 150 105)"/>
+            <ellipse cx="120" cy="120" rx="4" ry="7" fill="#2c1810"/>
+            <ellipse cx="75" cy="128" rx="3" ry="6" fill="#2c1810" transform="rotate(-30 75 128)"/>
+            <ellipse cx="165" cy="128" rx="3" ry="6" fill="#2c1810" transform="rotate(30 165 128)"/>
+            <!-- چشم‌ها -->
+            <ellipse cx="100" cy="88" rx="9" ry="11" fill="#2c1810"/>
+            <ellipse cx="140" cy="88" rx="9" ry="11" fill="#2c1810"/>
+            <circle cx="97" cy="83" r="3.5" fill="#fff"/>
+            <circle cx="137" cy="83" r="3.5" fill="#fff"/>
+            <circle cx="102" cy="93" r="1.5" fill="#fff"/>
+            <circle cx="142" cy="93" r="1.5" fill="#fff"/>
+            <!-- گونه -->
+            <circle cx="85" cy="102" r="7" fill="#ff5252" opacity=".55"/>
+            <circle cx="155" cy="102" r="7" fill="#ff5252" opacity=".55"/>
+            <!-- دهان خندان -->
+            <path d="M 108 98 Q 120 122 132 98 Q 120 105 108 98 Z" fill="#8e0000"/>
+            <path d="M 112 100 Q 120 112 128 100 Q 120 104 112 100 Z" fill="#fff"/>
+            <!-- دست چپ -->
+            <path d="M 40 120 Q 18 110 8 95 Q 3 88 10 84" stroke="#2e7d32" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <circle cx="12" cy="80" r="9" fill="#66bb6a" stroke="#1b5e20" stroke-width="2"/>
+            <!-- دست راست (خداحافظی) -->
+            <path d="M 200 120 Q 222 105 232 85 Q 238 75 230 72" stroke="#2e7d32" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <circle cx="230" cy="66" r="9" fill="#66bb6a" stroke="#1b5e20" stroke-width="2"/>
+            <!-- پاها -->
+            <path d="M 85 148 Q 85 165 88 178" stroke="#2e7d32" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <path d="M 155 148 Q 155 165 152 178" stroke="#2e7d32" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <ellipse cx="88" cy="182" rx="14" ry="6" fill="#5d4037"/>
+            <ellipse cx="152" cy="182" rx="14" ry="6" fill="#5d4037"/>
+          </svg>
+        </div>
+        <div class="yald-char pomegranate">
+          <div class="speech">یلدا مبارک! 🍎<br>من تیم قرمزم!</div>
+          <svg viewBox="0 0 200 220" aria-hidden="true">
+            <defs>
+              <radialGradient id="pomeBody" cx="40%" cy="35%" r="70%">
+                <stop offset="0%" stop-color="#ff5252"/>
+                <stop offset="60%" stop-color="#c62828"/>
+                <stop offset="100%" stop-color="#8e0000"/>
+              </radialGradient>
+            </defs>
+            <!-- تاج انار -->
+            <path d="M 70 40 L 78 22 L 86 40 L 94 20 L 102 40 L 110 18 L 118 40 L 126 20 L 134 42 Z"
+                  fill="#8e0000" stroke="#5d0000" stroke-width="2" stroke-linejoin="round"/>
+            <!-- بدنه -->
+            <ellipse cx="100" cy="130" rx="75" ry="72" fill="url(#pomeBody)" stroke="#5d0000" stroke-width="2"/>
+            <!-- براقی -->
+            <ellipse cx="72" cy="100" rx="15" ry="20" fill="#fff" opacity=".3"/>
+            <ellipse cx="130" cy="160" rx="12" ry="8" fill="#fff" opacity=".15"/>
+            <!-- چشم‌ها -->
+            <ellipse cx="78" cy="122" rx="10" ry="12" fill="#2c1810"/>
+            <ellipse cx="122" cy="122" rx="10" ry="12" fill="#2c1810"/>
+            <circle cx="75" cy="117" r="4" fill="#fff"/>
+            <circle cx="119" cy="117" r="4" fill="#fff"/>
+            <circle cx="80" cy="127" r="1.5" fill="#fff"/>
+            <circle cx="124" cy="127" r="1.5" fill="#fff"/>
+            <!-- گونه -->
+            <circle cx="62" cy="138" r="8" fill="#ff8a80" opacity=".55"/>
+            <circle cx="138" cy="138" r="8" fill="#ff8a80" opacity=".55"/>
+            <!-- دهان خندان -->
+            <path d="M 85 138 Q 100 160 115 138 Q 100 146 85 138 Z" fill="#5d0000"/>
+            <path d="M 90 140 Q 100 152 110 140 Q 100 144 90 140 Z" fill="#fff"/>
+            <!-- دست چپ -->
+            <path d="M 32 145 Q 12 130 4 110 Q 0 100 8 96" stroke="#c62828" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <circle cx="10" cy="92" r="10" fill="#e53935" stroke="#5d0000" stroke-width="2"/>
+            <!-- دست راست (خداحافظی) -->
+            <path d="M 168 145 Q 188 130 196 110 Q 200 100 192 96" stroke="#c62828" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <circle cx="190" cy="92" r="10" fill="#e53935" stroke="#5d0000" stroke-width="2"/>
+            <!-- پاها -->
+            <path d="M 70 198 Q 70 210 72 218" stroke="#8e0000" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M 130 198 Q 130 210 128 218" stroke="#8e0000" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <ellipse cx="72" cy="218" rx="15" ry="6" fill="#5d4037"/>
+            <ellipse cx="128" cy="218" rx="15" ry="6" fill="#5d4037"/>
+          </svg>
+        </div>
+      </div>
+
+      <p>
+        🟢 <b>سبز</b> = مهره‌های سفید (اول شروع می‌کند) &nbsp;·&nbsp; 🔴 <b>قرمز</b> = مهره‌های سیاه
+      </p>
+
+      <div class="opt-group">
+        <div class="label">حالت بازی:</div>
+        <div class="opt-row">
+          <button class="opt-btn selected" id="opt-two">👥 دو نفره</button>
+          <button class="opt-btn" id="opt-single">🤖 تک نفره (هوش مصنوعی)</button>
+        </div>
+      </div>
+
+      <div class="opt-group" id="singleOptions" hidden>
+        <div class="label">رنگ خودت:</div>
+        <div class="opt-row">
+          <button class="opt-btn green selected" id="opt-white">
+            🟢 سبز (اول)<span class="color-swatch" style="background:#2e7d32;"></span>
+          </button>
+          <button class="opt-btn" id="opt-black">
+            🔴 قرمز (دوم)<span class="color-swatch" style="background:#c62828;"></span>
+          </button>
+        </div>
+        <div style="font-size:.78rem; color:#888; margin-top:6px; font-weight:700;">
+          🎯 مهره‌های شما همیشه در پایین صفحه قرار می‌گیرند
+        </div>
+        <div class="label" style="margin-top:12px;">درجه سختی:</div>
+        <div class="opt-row">
+          <button class="opt-btn selected" data-diff="1">آسان</button>
+          <button class="opt-btn" data-diff="2">متوسط</button>
+          <button class="opt-btn" data-diff="3">سخت</button>
+        </div>
+      </div>
+
+      <div class="start-actions">
+        <button id="startBtn" class="btn btn-primary">شروع بازی ♟️</button>
+        <button id="fortuneBtn" class="btn btn-gold">🎡 گردونه فال یلدا</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== صفحه بازی ===== -->
+  <section id="game-view" hidden>
+    <div class="game-layout">
+      <div class="board-wrap">
+        <div class="board" id="board"></div>
+      </div>
+      <aside class="surface sidebar">
+        <div class="mini-chars">
+          <div class="mini-char">
+            <svg viewBox="0 0 240 200" aria-hidden="true">
+              <path d="M 15 145 Q 15 25 120 25 Q 225 25 225 145 Z" fill="#1b5e20"/>
+              <path d="M 25 145 Q 25 35 120 35 Q 215 35 215 145 Z" fill="#2e7d32"/>
+              <path d="M 38 145 Q 38 48 120 48 Q 202 48 202 145 Z" fill="#66bb6a"/>
+              <path d="M 50 145 Q 50 60 120 60 Q 190 60 190 145 Z" fill="#e63946"/>
+              <ellipse cx="100" cy="88" rx="9" ry="11" fill="#2c1810"/>
+              <ellipse cx="140" cy="88" rx="9" ry="11" fill="#2c1810"/>
+              <circle cx="97" cy="83" r="3.5" fill="#fff"/>
+              <circle cx="137" cy="83" r="3.5" fill="#fff"/>
+              <path d="M 108 98 Q 120 122 132 98 Q 120 105 108 98 Z" fill="#8e0000"/>
+              <path d="M 112 100 Q 120 112 128 100 Q 120 104 112 100 Z" fill="#fff"/>
+              <circle cx="85" cy="102" r="7" fill="#ff5252" opacity=".55"/>
+              <circle cx="155" cy="102" r="7" fill="#ff5252" opacity=".55"/>
+            </svg>
+            <div class="label">سبز 🟢</div>
+          </div>
+          <div class="mini-char">
+            <svg viewBox="0 0 200 220" aria-hidden="true">
+              <path d="M 70 40 L 78 22 L 86 40 L 94 20 L 102 40 L 110 18 L 118 40 L 126 20 L 134 42 Z" fill="#8e0000"/>
+              <ellipse cx="100" cy="130" rx="75" ry="72" fill="#c62828" stroke="#5d0000" stroke-width="2"/>
+              <ellipse cx="78" cy="122" rx="10" ry="12" fill="#2c1810"/>
+              <ellipse cx="122" cy="122" rx="10" ry="12" fill="#2c1810"/>
+              <circle cx="75" cy="117" r="4" fill="#fff"/>
+              <circle cx="119" cy="117" r="4" fill="#fff"/>
+              <circle cx="62" cy="138" r="8" fill="#ff8a80" opacity=".55"/>
+              <circle cx="138" cy="138" r="8" fill="#ff8a80" opacity=".55"/>
+              <path d="M 85 138 Q 100 160 115 138 Q 100 146 85 138 Z" fill="#5d0000"/>
+              <path d="M 90 140 Q 100 152 110 140 Q 100 144 90 140 Z" fill="#fff"/>
+            </svg>
+            <div class="label">قرمز 🔴</div>
+          </div>
+        </div>
+
+        <div class="turn-box">
+          <div class="turn-name" id="turnText">نوبت: سبز 🟢</div>
+          <div class="status" id="statusText"></div>
+          <div class="mode-info" id="modeInfo"></div>
+          <div class="side-note" id="sideNote"></div>
+        </div>
+        <div class="move-list" id="moveList"></div>
+        <div class="controls">
+          <button id="newBtn" class="btn btn-light">🔄 بازی جدید</button>
+          <button id="fortuneBtn2" class="btn btn-gold">🎡 فال</button>
+          <button id="menuBtn" class="btn btn-light">🏠 منو</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<!-- ===== مودال ارتقای پیاده ===== -->
+<div id="promo-overlay" class="overlay" hidden>
+  <div class="dialog">
+    <h2>ارتقای پیاده 👑</h2>
+    <p>کدام قطعه را انتخاب می‌کنی؟</p>
+    <div class="promo-options">
+      <button data-promo="q"></button>
+      <button data-promo="r"></button>
+      <button data-promo="b"></button>
+      <button data-promo="n"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== مودال گردونه فال ===== -->
+<div id="fortune-overlay" class="overlay" hidden>
+  <div class="dialog" style="width:min(100%,540px);">
+    <div class="fortune-wrap">
+      <div class="fortune-title">🍉 گردونه فال حافظ یلدا 🌙</div>
+      <p style="color:#ffe0b2; font-size:.85rem; font-weight:600;">گردونه را بچرخان تا فالت را بگیری!</p>
+      <div class="wheel-container">
+        <div class="wheel-pointer"></div>
+        <div class="wheel" id="fortuneWheel"></div>
+      </div>
+      <button class="spin-btn" id="spinBtn">🎡 چرخاندن</button>
+      <div id="fortuneResult" class="hafez-result" hidden></div>
+      <div style="margin-top:14px;">
+        <button id="closeFortune" class="btn btn-light" style="width:100%;">بستن</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== مودال نتیجه ===== -->
+<div id="result-overlay" class="overlay" hidden>
+  <div class="dialog">
+    <div class="result-icon" id="resultIcon">🏆</div>
+    <h2 id="resultTitle"></h2>
+    <p id="resultText"></p>
+    <div style="display:flex; gap:10px; margin-top:18px;">
+      <button id="resultAgain" class="btn btn-primary" style="flex:1;">🔄 بازی جدید</button>
+      <button id="resultMenu" class="btn btn-light" style="flex:1;">🏠 منو</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   ابزارها و ثابت‌ها
+   ========================================================= */
+const PIECE_VALUES = { p:100, n:320, b:330, r:500, q:900, k:20000 };
+const PIECE_NAMES = { p:'پیاده', n:'اسب', b:'فیل', r:'رخ', q:'وزیر', k:'شاه' };
+const FILES = 'abcdefgh';
+
+const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d]);
+const $ = id => document.getElementById(id);
+
+function squareName(idx){
+  const r = Math.floor(idx/8), c = idx%8;
+  return FILES[c] + (8 - r);
+}
+function inBounds(r,c){ return r>=0 && r<8 && c>=0 && c<8; }
+
+/* =========================================================
+   گرادیانت‌های SVG مهره‌ها
+   ========================================================= */
+(function initDefs(){
+  const defs = $('pieceDefs');
+  const types = ['p','n','b','r','q','k'];
+  const colors = ['white','black'];
+  let html = '';
+  for(const t of types){
+    for(const c of colors){
+      const isWhite = c === 'white';
+      const fill = isWhite ? '#81c784' : '#ef5350';
+      const fill2 = isWhite ? '#2e7d32' : '#b71c1c';
+      html += `<linearGradient id="g-${t}-${c}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${fill}"/>
+        <stop offset="100%" stop-color="${fill2}"/>
+      </linearGradient>`;
+    }
+  }
+  defs.innerHTML = html;
+})();
+
+/* =========================================================
+   SVG مهره‌های شطرنج (Staunton)
+   ========================================================= */
+function pieceSVG(type, color){
+  const isWhite = color === 'white';
+  const gradId = `g-${type}-${color}`;
+  const dark = isWhite ? '#1b5e20' : '#8e0000';
+  const light = isWhite ? '#c8e6c9' : '#ff8a80';
+
+  const base = `
+    <ellipse cx="50" cy="92" rx="28" ry="4" fill="#000" opacity=".3"/>
+    <path d="M 20 86 Q 20 82 24 80 L 76 80 Q 80 82 80 86 L 80 90 Q 80 93 76 93 L 24 93 Q 20 93 20 90 Z"
+          fill="url(#${gradId})" stroke="${dark}" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M 24 84 L 76 84" stroke="${light}" stroke-width="1.5" opacity=".7"/>
+  `;
+
+  let top = '';
+  switch(type){
+    case 'p':
+      top = `
+        <circle cx="50" cy="30" r="12" fill="url(#${gradId})" stroke="${dark}" stroke-width="1.8"/>
+        <ellipse cx="46" cy="26" rx="3.5" ry="2.5" fill="${light}" opacity=".8"/>
+        <path d="M 42 42 Q 46 40 50 40 Q 54 40 58 42
+                 Q 56 56 60 66 Q 64 74 68 80
+                 L 32 80 Q 36 74 40 66 Q 44 56 42 42 Z"
+              fill="url(#${gradId})" stroke="${dark}" stroke-width="1.8" stroke-linejoin="round"/>
+        <ellipse cx="50" cy="42" rx="9" ry="2" fill="${dark}" opacity=".55"/>
+      `;
+      break;
+    case 'r':
+      top = `
+        <path d="M 22 24 L 30 24 L 30 16 L 38 16 L 38 24 L 46 24 L 46 16 L 54 16 L 54 24 L 62 24 L 62 16 L 70 16 L 70 24 L 78 24 L 78 40 L 22 40 Z"
+              fill="url(#${gradId})" stroke="${dark}" stroke-width="1.8" stroke-linejoin="round"/>
+        <rect x="30" y="30" width="40" height="4" fill="${dark}" opacity=".35"/>
+        <path d="M 26 40 Q 28 62 30 80 L 70 80 Q 72 62 74 40 Z"
+              fill="url(#${gradId})" stroke="${dark}" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M 40 46 L 40 78" stroke="${light}" stroke-width="2.5" opacity=".55"/>
+        <rect x="44" y="52" width="12" height="20" fill="${dark}" opacity=".3" rx="1"/>
+      `;
+      break;
+    case 'n':
+      top = `
+        <path d="M 60 16 Q 68 16 74 24 Q 78 32 76 42 Q 72 52 66 58 Q 60 62 58 66 L 58 80 L 42 80 L 42 66
+                 Q 36 62 34 54 Q 32 46 36 40 Q 40 34 46 30 Q 50 26 54 22 Q 58 18 60 16 Z"
+              fill="url(#${gradId})" stroke="${dark}" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="60" cy="34" r="3" fill="${dark}"/>
+        <circle cx="59" cy="33" r="1" fill="#fff" opacity=".8"/>
+        <path d="M 48 46 Q 56 44 62 48" stroke="${dark}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M 66 18 Q 70 18 74 22" stroke="${dark}" stroke-width="2" fill="none" stroke-linecap="round"/>
+      `;
+      break;
+    case 'b':
+      top = `
+        <circle cx="50" cy="10" r="4" fill="url(#${gradId})" stroke="${dark}" stroke-width="1.5"/>
+        <path d="M 50 14 Q 64 30 66 46 Q 66 60 58 70 L 58 80 L 42 80 L 42 70 Q 34 60 34 46 Q 36 30 50 14 Z"
+              fill="url(#${gradId})" stroke="${dark}" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M 50 32 L 50 48" stroke="${dark}" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 50 40 L 60 32" stroke="${dark}" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="48" cy="52" rx="7" ry="12" fill="${light}" opacity=".4"/>
+      `;
+      break;
+    case 'q':
+      top = `
+        <path d="M 20 44 L 20 24 L 28 34 L 34 20 L 42 32 L 50 16 L 58 32 L 66 20 L 72 34 L 80 24 L 80 44 Z"
+              fill="url(#${gradId})" stroke="${dark}" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="20" cy="22" r="3.5" fill="url(#${gradId})" stroke="${dark}" stroke-width="1.5"/>
+        <circle cx="34" cy="18" r="3.5" fill="url(#${gradId})" stroke="${dark}" stroke-width="1.5"/>
+        <circle cx="50" cy="14" r="4" fill="url(#${gradId})" stroke="${dark}" stroke-width="1.5"/>
+        <circle cx="66" cy="18" r="3.5" fill="url(#${gradId})" stroke="${dark}" stroke-width="1.5"/>
+        <circle cx="80" cy="22" r="3.5" fill="url(#${gradId})" stroke="${dark}" stroke-width="1.5"/>
+        <rect x="20" y="42" width="60" height="5" fill="url(#${gradId})" stroke="${dark}" stroke-width="1.5"/>
+        <path d="M 22 47 Q 24 64 28 80 L 72 80 Q 76 64 78 47 Z"
+              fill="url(#${gradId})" stroke="${dark}" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M 40 52 Q 38 66 42 78" stroke="${light}" stroke-width="2.5" opacity=".55" fill="none"/>
+      `;
+      break;
+    case 'k':
+      top = `
+        <rect x="46" y="4" width="8" height="22" fill="url(#${gradId})" stroke="${dark}" stroke-width="1.5" rx="1"/>
+        <rect x="40" y="10" width="20" height="8" fill="url(#${gradId})" stroke="${dark}" stroke-width="1.5" rx="1"/>
+        <path d="M 20 44 Q 22 32 28 28 Q 34 26 38 32 Q 42 36 44 34 L 44 44 Z"
+              fill="url(#${gradId})" stroke="${dark}" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M 56 44 L 56 34 Q 58 36 62 32 Q 66 26 72 28 Q 78 32 80 44 Z"
+              fill="url(#${gradId})" stroke="${dark}" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M 44 34 Q 46 28 50 26 Q 54 28 56 34" fill="none" stroke="${dark}" stroke-width="1.8" stroke-linejoin="round"/>
+        <rect x="20" y="42" width="60" height="5" fill="url(#${gradId})" stroke="${dark}" stroke-width="1.5"/>
+        <path d="M 22 47 Q 24 64 28 80 L 72 80 Q 76 64 78 47 Z"
+              fill="url(#${gradId})" stroke="${dark}" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M 40 52 Q 38 66 42 78" stroke="${light}" stroke-width="2.5" opacity=".55" fill="none"/>
+      `;
+      break;
+  }
+  return `<svg class="piece-svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">${base}${top}</svg>`;
+}
+
+/* =========================================================
+   وضعیت بازی
+   ========================================================= */
+function newGame(){
+  const b = new Array(64).fill(null);
+  const back = ['r','n','b','q','k','b','n','r'];
+  for(let i=0;i<8;i++){
+    b[i] = {type:back[i], color:'black'};
+    b[8+i] = {type:'p', color:'black'};
+    b[48+i] = {type:'p', color:'white'};
+    b[56+i] = {type:back[i], color:'white'};
+  }
+  return {
+    board: b,
+    turn: 'white',
+    castling: {wK:true, wQ:true, bK:true, bQ:true},
+    epSquare: null,
+    halfMove: 0,
+    fullMove: 1,
+    history: [],
+    lastMove: null,
+    status: 'playing',
+    winner: null
+  };
+}
+
+function cloneState(s){
+  return {
+    board: s.board.map(p => p ? {...p} : null),
+    turn: s.turn,
+    castling: {...s.castling},
+    epSquare: s.epSquare,
+    halfMove: s.halfMove,
+    fullMove: s.fullMove,
+    history: s.history.slice(),
+    lastMove: s.lastMove,
+    status: s.status,
+    winner: s.winner
+  };
+}
+
+/* =========================================================
+   جهت‌های حرکت
+   ========================================================= */
+const DIAGONAL_DIRS = [[-1,-1],[-1,1],[1,-1],[1,1]];
+const STRAIGHT_DIRS = [[-1,0],[1,0],[0,-1],[0,1]];
+const ALL_DIRS = [...DIAGONAL_DIRS, ...STRAIGHT_DIRS];
+const KNIGHT_DIRS = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+
+/* =========================================================
+   حرکت مهره‌ها — صریح و شفاف
+   ========================================================= */
+function generatePseudoMoves(state, color){
+  const moves = [];
+  const board = state.board;
+
+  for(let idx=0; idx<64; idx++){
+    const piece = board[idx];
+    if(!piece || piece.color !== color) continue;
+    const r = Math.floor(idx/8), c = idx%8;
+
+    switch(piece.type){
+      case 'p': addPawnMoves(state, idx, piece, color, r, c, moves); break;
+      case 'n': addKnightMoves(board, idx, piece, color, r, c, moves); break;
+      case 'b': addSlidingMoves(board, idx, piece, color, r, c, DIAGONAL_DIRS, moves); break;
+      case 'r': addSlidingMoves(board, idx, piece, color, r, c, STRAIGHT_DIRS, moves); break;
+      case 'q': addSlidingMoves(board, idx, piece, color, r, c, ALL_DIRS, moves); break;
+      case 'k': addKingMoves(state, idx, piece, color, r, c, moves); break;
+    }
+  }
+  return moves;
+}
+
+function addPawnMoves(state, idx, piece, color, r, c, moves){
+  const board = state.board;
+  const dir = color === 'white' ? -1 : 1;
+  const startRow = color === 'white' ? 6 : 1;
+  const promoRow = color === 'white' ? 0 : 7;
+  const nr = r + dir;
+
+  // جلو رفتن
+  if(inBounds(nr, c) && !board[nr*8+c]){
+    if(nr === promoRow){
+      for(const promo of ['q','r','b','n']){
+        moves.push({from: idx, to: nr*8+c, piece, captured: null, promotion: promo});
+      }
+    } else {
+      moves.push({from: idx, to: nr*8+c, piece, captured: null});
+    }
+    // دو خانه جلو
+    if(r === startRow){
+      const nr2 = r + 2*dir;
+      if(inBounds(nr2, c) && !board[nr2*8+c]){
+        moves.push({from: idx, to: nr2*8+c, piece, captured: null, double: true});
+      }
+    }
+  }
+
+  // گرفتن قطعات حریف
+  for(const dc of [-1,1]){
+    const nc = c + dc;
+    if(!inBounds(nr, nc)) continue;
+    const target = nr*8 + nc;
+    const tp = board[target];
+    if(tp && tp.color !== color){
+      if(nr === promoRow){
+        for(const promo of ['q','r','b','n']){
+          moves.push({from: idx, to: target, piece, captured: tp, promotion: promo});
+        }
+      } else {
+        moves.push({from: idx, to: target, piece, captured: tp});
+      }
+    } else if(!tp && state.epSquare === target){
+      // آن‌پاسان
+      const capturedSquare = r*8 + nc;
+      moves.push({
+        from: idx, to: target, piece,
+        captured: board[capturedSquare],
+        enPassant: true, capturedSquare
+      });
+    }
+  }
+}
+
+function addKnightMoves(board, idx, piece, color, r, c, moves){
+  for(const [dr,dc] of KNIGHT_DIRS){
+    const nr = r+dr, nc = c+dc;
+    if(!inBounds(nr,nc)) continue;
+    const target = nr*8+nc;
+    const tp = board[target];
+    if(!tp || tp.color !== color){
+      moves.push({from: idx, to: target, piece, captured: tp});
+    }
+  }
+}
+
+function addSlidingMoves(board, idx, piece, color, r, c, dirs, moves){
+  for(const [dr,dc] of dirs){
+    let nr = r+dr, nc = c+dc;
+    while(inBounds(nr,nc)){
+      const target = nr*8+nc;
+      const tp = board[target];
+      if(!tp){
+        moves.push({from: idx, to: target, piece, captured: null});
+      } else {
+        if(tp.color !== color){
+          moves.push({from: idx, to: target, piece, captured: tp});
+        }
+        break;
+      }
+      nr += dr; nc += dc;
+    }
+  }
+}
+
+function addKingMoves(state, idx, piece, color, r, c, moves){
+  const board = state.board;
+  for(const [dr,dc] of ALL_DIRS){
+    const nr = r+dr, nc = c+dc;
+    if(!inBounds(nr,nc)) continue;
+    const target = nr*8+nc;
+    const tp = board[target];
+    if(!tp || tp.color !== color){
+      moves.push({from: idx, to: target, piece, captured: tp});
+    }
+  }
+
+  // قلعه (Castling) — فقط اگر شاه در خانهٔ شروع باشد
+  const kingHome = color === 'white' ? 60 : 4;
+  if(idx !== kingHome) return;
+
+  const opponent = color === 'white' ? 'black' : 'white';
+  const kRight = color === 'white' ? state.castling.wK : state.castling.bK;
+  const qRight = color === 'white' ? state.castling.wQ : state.castling.bQ;
+
+  // قلعه کوتاه (Kingside): شاه به سمت راست (ستون f و g)
+  const rookK = color === 'white' ? 63 : 7;
+  if(kRight && !board[kingHome+1] && !board[kingHome+2] &&
+     board[rookK] && board[rookK].type === 'r' && board[rookK].color === color){
+    if(!isSquareAttacked(state, kingHome, opponent) &&
+       !isSquareAttacked(state, kingHome+1, opponent) &&
+       !isSquareAttacked(state, kingHome+2, opponent)){
+      moves.push({
+        from: kingHome, to: kingHome+2, piece,
+        castle: 'K', rookFrom: rookK, rookTo: kingHome+1
+      });
+    }
+  }
+
+  // قلعه بلند (Queenside): شاه به سمت چپ (ستون b, c, d)
+  const rookQ = color === 'white' ? 56 : 0;
+  if(qRight && !board[kingHome-1] && !board[kingHome-2] && !board[kingHome-3] &&
+     board[rookQ] && board[rookQ].type === 'r' && board[rookQ].color === color){
+    if(!isSquareAttacked(state, kingHome, opponent) &&
+       !isSquareAttacked(state, kingHome-1, opponent) &&
+       !isSquareAttacked(state, kingHome-2, opponent)){
+      moves.push({
+        from: kingHome, to: kingHome-2, piece,
+        castle: 'Q', rookFrom: rookQ, rookTo: kingHome-1
+      });
+    }
+  }
+}
+
+/* =========================================================
+   تشخیص حمله به خانه
+   ========================================================= */
+function isSquareAttacked(state, target, byColor){
+  const board = state.board;
+  const r = Math.floor(target/8), c = target%8;
+
+  // پیاده‌ها: پیاده‌های حریف از جهت مخالف حمله می‌کنند
+  const pawnRow = byColor === 'white' ? r + 1 : r - 1;
+  for(const dc of [-1,1]){
+    const pc = c + dc;
+    if(inBounds(pawnRow, pc)){
+      const p = board[pawnRow*8+pc];
+      if(p && p.type === 'p' && p.color === byColor) return true;
+    }
+  }
+  // اسب‌ها
+  for(const [dr,dc] of KNIGHT_DIRS){
+    const nr = r+dr, nc = c+dc;
+    if(inBounds(nr,nc)){
+      const p = board[nr*8+nc];
+      if(p && p.type === 'n' && p.color === byColor) return true;
+    }
+  }
+  // شاه
+  for(const [dr,dc] of ALL_DIRS){
+    const nr = r+dr, nc = c+dc;
+    if(inBounds(nr,nc)){
+      const p = board[nr*8+nc];
+      if(p && p.type === 'k' && p.color === byColor) return true;
+    }
+  }
+  // فیل و وزیر (قطری)
+  for(const [dr,dc] of DIAGONAL_DIRS){
+    let nr = r+dr, nc = c+dc;
+    while(inBounds(nr,nc)){
+      const p = board[nr*8+nc];
+      if(p){
+        if(p.color === byColor && (p.type === 'b' || p.type === 'q')) return true;
+        break;
+      }
+      nr += dr; nc += dc;
+    }
+  }
+  // رخ و وزیر (عمودی/افقی)
+  for(const [dr,dc] of STRAIGHT_DIRS){
+    let nr = r+dr, nc = c+dc;
+    while(inBounds(nr,nc)){
+      const p = board[nr*8+nc];
+      if(p){
+        if(p.color === byColor && (p.type === 'r' || p.type === 'q')) return true;
+        break;
+      }
+      nr += dr; nc += dc;
+    }
+  }
+  return false;
+}
+
+function findKing(state, color){
+  for(let i=0;i<64;i++){
+    const p = state.board[i];
+    if(p && p.type === 'k' && p.color === color) return i;
+  }
+  return -1;
+}
+
+function isInCheck(state, color){
+  const k = findKing(state, color);
+  if(k === -1) return false;
+  return isSquareAttacked(state, k, color === 'white' ? 'black' : 'white');
+}
+
+/* =========================================================
+   اعمال حرکت
+   ========================================================= */
+function applyMove(state, move, isTest){
+  const next = isTest ? {
+    board: state.board.slice(),
+    castling: {...state.castling},
+    epSquare: null,
+    halfMove: state.halfMove,
+    fullMove: state.fullMove,
+    turn: state.turn === 'white' ? 'black' : 'white',
+    history: state.history,
+    lastMove: move,
+    status: 'playing',
+    winner: null
+  } : cloneState(state);
+
+  const b = next.board;
+  const piece = b[move.from];
+  b[move.from] = null;
+
+  if(move.enPassant){
+    b[move.capturedSquare] = null;
+  }
+
+  if(move.promotion){
+    b[move.to] = { type: move.promotion, color: piece.color };
+  } else {
+    b[move.to] = { type: piece.type, color: piece.color };
+  }
+
+  if(move.castle){
+    const rook = b[move.rookFrom];
+    b[move.rookFrom] = null;
+    b[move.rookTo] = rook;
+  }
+
+  // به‌روزرسانی حقوق قلعه
+  if(piece.type === 'k'){
+    if(piece.color === 'white'){ next.castling.wK = false; next.castling.wQ = false; }
+    else { next.castling.bK = false; next.castling.bQ = false; }
+  }
+  if(move.from === 63 || move.to === 63) next.castling.wK = false;
+  if(move.from === 56 || move.to === 56) next.castling.wQ = false;
+  if(move.from === 7 || move.to === 7) next.castling.bK = false;
+  if(move.from === 0 || move.to === 0) next.castling.bQ = false;
+
+  // آن‌پاسان
+  next.epSquare = null;
+  if(piece.type === 'p' && move.double){
+    next.epSquare = (move.from + move.to) / 2;
+  }
+
+  // ساعت نیم‌حرکت
+  if(piece.type === 'p' || move.captured){
+    next.halfMove = 0;
+  } else {
+    next.halfMove = state.halfMove + 1;
+  }
+
+  if(state.turn === 'black') next.fullMove = state.fullMove + 1;
+  next.turn = state.turn === 'white' ? 'black' : 'white';
+
+  if(!isTest){
+    next.history = state.history.concat([{move, notation: notationFor(move, state)}]);
+  }
+
+  return next;
+}
+
+function notationFor(move, state){
+  const piece = move.piece;
+  const from = squareName(move.from);
+  const to = squareName(move.to);
+  let s = '';
+  if(move.castle){
+    s = move.castle === 'K' ? '🏰 قلعه کوتاه' : '🏰 قلعه بلند';
+  } else if(piece.type === 'p'){
+    if(move.captured) s += from[0] + '×' + to;
+    else s += to;
+    if(move.promotion) s += '=' + PIECE_NAMES[move.promotion];
+    if(move.enPassant) s += ' (آن‌پاسان)';
+  } else {
+    s += PIECE_NAMES[piece.type] + ' ' + from + (move.captured ? '×' : '→') + to;
+  }
+  return s;
+}
+
+function getLegalMoves(state){
+  const color = state.turn;
+  const pseudo = generatePseudoMoves(state, color);
+  const legal = [];
+  for(const move of pseudo){
+    const next = applyMove(state, move, true);
+    if(!isInCheck(next, color)){
+      legal.push(move);
+    }
+  }
+  return legal;
+}
+
+/* =========================================================
+   هوش مصنوعی
+   ========================================================= */
+function evaluate(state){
+  let score = 0;
+  for(let i=0;i<64;i++){
+    const p = state.board[i];
+    if(!p) continue;
+    let val = PIECE_VALUES[p.type];
+    const r = Math.floor(i/8), c = i%8;
+    if(r>=3 && r<=4 && c>=3 && c<=4) val += 15;
+    else if(r>=2 && r<=5 && c>=2 && c<=5) val += 5;
+    if(p.type === 'p'){
+      if(p.color === 'white') val += (6 - r) * 5;
+      else val += (r - 1) * 5;
+    }
+    if(p.color === 'white') score += val;
+    else score -= val;
+  }
+  return score;
+}
+
+function orderMoves(moves){
+  return moves.slice().sort((a,b) => {
+    const sa = (a.captured ? PIECE_VALUES[a.captured.type] : 0) + (a.promotion ? PIECE_VALUES[a.promotion] : 0) + (a.castle ? 30 : 0);
+    const sb = (b.captured ? PIECE_VALUES[b.captured.type] : 0) + (b.promotion ? PIECE_VALUES[b.promotion] : 0) + (b.castle ? 30 : 0);
+    return sb - sa;
+  });
+}
+
+function search(state, depth, alpha, beta){
+  const moves = getLegalMoves(state);
+  if(moves.length === 0){
+    if(isInCheck(state, state.turn)) return -100000 + (10 - depth);
+    return 0;
+  }
+  if(depth === 0) return evaluate(state) * (state.turn === 'white' ? 1 : -1);
+
+  const ordered = orderMoves(moves);
+  let best = -Infinity;
+  for(const move of ordered){
+    const next = applyMove(state, move, true);
+    const score = -search(next, depth-1, -beta, -alpha);
+    if(score > best) best = score;
+    if(score > alpha) alpha = score;
+    if(alpha >= beta) break;
+  }
+  return best;
+}
+
+function findBestMove(state, depth){
+  let moves = getLegalMoves(state);
+  moves = orderMoves(moves);
+  let best = null, bestScore = -Infinity;
+  for(const move of moves){
+    const next = applyMove(state, move, true);
+    const score = -search(next, depth-1, -Infinity, Infinity);
+    if(score > bestScore){
+      bestScore = score;
+      best = move;
+    }
+  }
+  return best;
+}
+
+/* =========================================================
+   صدا
+   ========================================================= */
+let audioCtx = null, soundOn = true;
+function sound(kind){
+  if(!soundOn) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const freqs = {
+      move: [440, 520], capture: [330, 220],
+      castle: [520, 660, 780], promote: [660, 880, 1100],
+      check: [880, 1100], win: [523, 659, 784, 1047], draw: [440, 440]
+    }[kind] || [440];
+    freqs.forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, now + i*0.08);
+      g.gain.exponentialRampToValueAtTime(0.07, now + i*0.08 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i*0.08 + 0.16);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(now + i*0.08); o.stop(now + i*0.08 + 0.2);
+    });
+  }catch(e){}
+}
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let game = newGame();
+let selectedSquare = null;
+let legalMoves = [];
+let mode = 'two';
+let humanColor = 'white';
+let aiDepth = 1;
+let aiThinking = false;
+let boardFlipped = false;
+
+/* =========================================================
+   رندر صفحه
+   ========================================================= */
+function renderBoard(){
+  const boardEl = $('board');
+  boardEl.innerHTML = '';
+
+  const checkColor = game.turn;
+  const inCheckNow = (game.status !== 'checkmate' && isInCheck(game, checkColor)) || game.status === 'checkmate';
+  const kingSq = inCheckNow ? findKing(game, checkColor) : -1;
+
+  let rows = [0,1,2,3,4,5,6,7];
+  let cols = [0,1,2,3,4,5,6,7];
+  if(boardFlipped){
+    rows = [7,6,5,4,3,2,1,0];
+    cols = [7,6,5,4,3,2,1,0];
+  }
+
+  for(const r of rows){
+    for(const c of cols){
+      const idx = r*8 + c;
+      const cell = document.createElement('div');
+      const isLight = (r + c) % 2 === 0;
+      cell.className = 'cell ' + (isLight ? 'light' : 'dark');
+      cell.dataset.idx = idx;
+      if(selectedSquare === idx) cell.classList.add('selected');
+      if(game.lastMove && (game.lastMove.from === idx || game.lastMove.to === idx)) cell.classList.add('last-move');
+      if(idx === kingSq) cell.classList.add('in-check');
+
+      const piece = game.board[idx];
+      if(legalMoves.some(m => m.to === idx)){
+        cell.classList.add('legal-target');
+        if(piece) cell.classList.add('occupied');
+      }
+
+      if(c === cols[0]){
+        const rank = document.createElement('span');
+        rank.className = 'coord rank';
+        rank.textContent = fa(8 - r);
+        cell.appendChild(rank);
+      }
+      if(r === rows[0]){
+        const file = document.createElement('span');
+        file.className = 'coord file';
+        file.textContent = FILES[c];
+        cell.appendChild(file);
+      }
+
+      if(piece){
+        cell.insertAdjacentHTML('beforeend', pieceSVG(piece.type, piece.color));
+      }
+      boardEl.appendChild(cell);
+    }
+  }
+}
+
+function renderStatus(){
+  const turnEl = $('turnText');
+  const statusEl = $('statusText');
+  const modeEl = $('modeInfo');
+  const sideEl = $('sideNote');
+
+  sideEl.textContent = '';
+
+  if(mode === 'single'){
+    const colorText = humanColor === 'white' ? 'سبز 🟢' : 'قرمز 🔴';
+    modeEl.textContent = `تک‌نفره · شما: ${colorText} · سختی: ${['','آسان','متوسط','سخت'][aiDepth]}`;
+    sideEl.textContent = '🎯 مهره‌های شما در پایین صفحه';
+  } else {
+    modeEl.textContent = '👥 دو نفره';
+  }
+
+  if(game.status === 'checkmate'){
+    const winnerName = game.winner === 'white' ? 'سبز 🟢' : 'قرمز 🔴';
+    turnEl.textContent = 'کیش و مات!';
+    statusEl.textContent = `${winnerName} برنده شد 🏆`;
+  } else if(game.status === 'stalemate'){
+    turnEl.textContent = 'پات!';
+    statusEl.textContent = 'بازی مساوی شد 🤝';
+  } else {
+    const colorName = game.turn === 'white' ? 'سبز 🟢' : 'قرمز 🔴';
+    turnEl.textContent = `نوبت: ${colorName}`;
+    if(aiThinking) statusEl.textContent = '🤖 هوش مصنوعی در حال فکر کردن...';
+    else if(isInCheck(game, game.turn)) statusEl.textContent = '⚠️ کیش!';
+    else statusEl.textContent = '';
+  }
+}
+
+function renderHistory(){
+  const list = $('moveList');
+  list.innerHTML = '';
+  game.history.forEach((h, i) => {
+    const div = document.createElement('div');
+    const colorClass = h.move.piece.color === 'white' ? 'white' : 'black';
+    div.className = 'move-item ' + colorClass;
+    div.textContent = `${fa(i+1)}. ${h.move.piece.color === 'white' ? '🟢' : '🔴'} ${h.notation}`;
+    list.appendChild(div);
+  });
+  list.scrollTop = list.scrollHeight;
+}
+
+function renderAll(){
+  renderBoard();
+  renderStatus();
+  renderHistory();
+}
+
+/* =========================================================
+   کلیک روی خانه
+   ========================================================= */
+function onCellClick(idx){
+  if(game.status !== 'playing' && game.status !== 'check') return;
+  if(aiThinking) return;
+  if(mode === 'single' && game.turn !== humanColor) return;
+
+  const piece = game.board[idx];
+
+  if(selectedSquare === null){
+    if(piece && piece.color === game.turn){
+      selectedSquare = idx;
+      legalMoves = getLegalMoves(game).filter(m => m.from === idx);
+      renderBoard();
+    }
+    return;
+  }
+
+  if(selectedSquare === idx){
+    selectedSquare = null; legalMoves = []; renderBoard(); return;
+  }
+
+  if(piece && piece.color === game.turn){
+    selectedSquare = idx;
+    legalMoves = getLegalMoves(game).filter(m => m.from === idx);
+    renderBoard();
+    return;
+  }
+
+  const movesToTarget = legalMoves.filter(m => m.to === idx);
+  if(movesToTarget.length > 0){
+    // اگر ارتقای پیاده است، انتخاب کن
+    const promos = movesToTarget.filter(m => m.promotion);
+    if(promos.length > 0){
+      showPromotionDialog(promos);
+    } else {
+      executeMove(movesToTarget[0]);
+    }
+  } else {
+    selectedSquare = null; legalMoves = []; renderBoard();
+  }
+}
+
+/* =========================================================
+   اجرای حرکت
+   ========================================================= */
+function executeMove(move){
+  if(move.captured) sound('capture');
+  else if(move.castle) sound('castle');
+  else if(move.promotion) sound('promote');
+  else sound('move');
+
+  game = applyMove(game, move, false);
+  selectedSquare = null;
+  legalMoves = [];
+
+  const check = isInCheck(game, game.turn);
+  const moves = getLegalMoves(game);
+  if(moves.length === 0){
+    if(check){
+      game.status = 'checkmate';
+      game.winner = game.turn === 'white' ? 'black' : 'white';
+      sound('win');
+    } else {
+      game.status = 'stalemate';
+      sound('draw');
+    }
+  } else {
+    game.status = check ? 'check' : 'playing';
+    if(check) sound('check');
+  }
+
+  renderAll();
+
+  if(game.status === 'playing' || game.status === 'check'){
+    if(mode === 'single' && game.turn !== humanColor){
+      setTimeout(() => aiMove(), 300);
+    }
+  } else {
+    setTimeout(() => showResult(), 500);
+  }
+}
+
+/* =========================================================
+   حرکت هوش مصنوعی
+   ========================================================= */
+function aiMove(){
+  if(game.status !== 'playing' && game.status !== 'check') return;
+  aiThinking = true;
+  renderStatus();
+  setTimeout(() => {
+    const move = findBestMove(game, aiDepth);
+    aiThinking = false;
+    if(move) executeMove(move);
+    else renderAll();
+  }, 50);
+}
+
+/* =========================================================
+   مودال‌ها
+   ========================================================= */
+function showPromotionDialog(moves){
+  const overlay = $('promo-overlay');
+  const options = overlay.querySelectorAll('button');
+  const color = moves[0].piece.color;
+  options.forEach(btn => {
+    const type = btn.dataset.promo;
+    btn.innerHTML = pieceSVG(type, color);
+    btn.onclick = () => {
+      overlay.hidden = true;
+      const move = moves.find(m => m.promotion === type);
+      if(move) executeMove(move);
+    };
+  });
+  overlay.hidden = false;
+}
+
+function showResult(){
+  const overlay = $('result-overlay');
+  const icon = $('resultIcon');
+  const title = $('resultTitle');
+  const text = $('resultText');
+  if(game.status === 'checkmate'){
+    const winnerName = game.winner === 'white' ? 'سبز 🟢' : 'قرمز 🔴';
+    icon.textContent = '🏆';
+    title.textContent = 'کیش و مات!';
+    text.textContent = `${winnerName} برنده شد! آفرین! 🎉`;
+  } else if(game.status === 'stalemate'){
+    icon.textContent = '🤝';
+    title.textContent = 'پات!';
+    text.textContent = 'بازی مساوی شد.';
+  } else {
+    icon.textContent = '🤝';
+    title.textContent = 'مساوی';
+    text.textContent = 'بازی مساوی شد.';
+  }
+  overlay.hidden = false;
+}
+
+/* =========================================================
+   شروع بازی
+   ========================================================= */
+function startGame(){
+  game = newGame();
+  selectedSquare = null;
+  legalMoves = [];
+  aiThinking = false;
+  boardFlipped = (mode === 'single' && humanColor === 'black');
+
+  $('start-view').hidden = true;
+  $('game-view').hidden = false;
+  $('result-overlay').hidden = true;
+  renderAll();
+
+  if(mode === 'single' && game.turn !== humanColor){
+    setTimeout(() => aiMove(), 400);
+  }
+}
+
+/* =========================================================
+   گردونه فال حافظ
+   ========================================================= */
+const HAFEZ_FALS = [
+  {title:'غزل ۱', verse:'الا یا ایها الساقی ادر کأساً و ناولها\nکه عشق آسان نمود اول ولی افتاد مشکل‌ها', meaning:'دل به کارهای بزرگ بده؛ اولش سخت است اما پایانش شیرین خواهد بود.'},
+  {title:'غزل ۲', verse:'اگر آن ترک شیرازی به دست آرد دل ما را\nبه خال هندویش بخشم سمرقند و بخارا را', meaning:'برای رسیدن به آرزوهایت باید مهربان و بخشنده باشی.'},
+  {title:'غزل ۳', verse:'صبا به لطف بگو آن غزال رعنا را\nکه سر به کوه و بیابان تو داده‌ای ما را', meaning:'پیام دوستی و محبت را به دیگران برسان.'},
+  {title:'غزل ۴', verse:'دل می‌رود ز دستم صاحبدلان خدا را\nدردا که راز پنهان خواهد شد آشکارا', meaning:'مراقب رازها و احساسات خود باش و صبور باش.'},
+  {title:'غزل ۵', verse:'یوسف گمگشته بازآید به کنعان غم مخور\nکلبه احزان شود روزی گلستان غم مخور', meaning:'ناراحت نباش؛ روزهای خوب و شاد در راه است.'},
+  {title:'غزل ۶', verse:'رسید مژده که ایام غم نخواهد ماند\nچنان نماند چنین نیز هم نخواهد ماند', meaning:'مشکلات موقتی هستند و به زودی شادی جای آن‌ها را می‌گیرد.'},
+  {title:'غزل ۷', verse:'سینه مالامال درد است ای دریغا مرهمی\nدل ز تنهایی به جان آمد خدا را همدمی', meaning:'با دوستان و خانواده‌ات بیشتر وقت بگذران تا دل‌تنگ نشوی.'},
+  {title:'غزل ۸', verse:'دوش دیدم که ملائک در میخانه زدند\nگل آدم بسرشتند و به پیمانه زدند', meaning:'انسان موجودی ارزشمند و آفریده خداست؛ قدر خودت را بدان.'},
+  {title:'غزل ۹', verse:'باغبان گر پنج روزی صحبت گل بایدش\nبر جفای خار هجران صبر بلبل بایدش', meaning:'برای رسیدن به موفقیت باید صبر و تلاش داشته باشی.'},
+  {title:'غزل ۱۰', verse:'دوش وقت سحر از غصه نجاتم دادند\nواندر آن ظلمت شب آب حیاتم دادند', meaning:'در سخت‌ترین لحظه‌ها هم امیدی هست؛ ناامید نشو.'}
+];
+
+let wheelBuilt = false;
+let currentRotation = 0;
+
+function buildWheel(){
+  if(wheelBuilt) return;
+  wheelBuilt = true;
+  const wheel = $('fortuneWheel');
+  const CX = 50, CY = 50, R = 39;
+  for(let i = 1; i <= 10; i++){
+    const angle = (i - 1) * 36 + 18;
+    const rad = (angle - 90) * Math.PI / 180;
+    const x = CX + Math.cos(rad) * R;
+    const y = CY + Math.sin(rad) * R;
+    const num = document.createElement('div');
+    num.className = 'wheel-num';
+    num.textContent = fa(i);
+    num.style.left = x + '%';
+    num.style.top = y + '%';
+    num.style.transform = 'translate(-50%, -50%)';
+    wheel.appendChild(num);
+  }
+  const center = document.createElement('div');
+  center.className = 'wheel-center';
+  center.textContent = '🍉 یلدا';
+  wheel.appendChild(center);
+}
+
+function spinWheel(){
+  buildWheel();
+  const wheel = $('fortuneWheel');
+  const btn = $('spinBtn');
+  btn.disabled = true;
+
+  const spins = 5 + Math.floor(Math.random() * 3);
+  const randomAngle = Math.floor(Math.random() * 360);
+  currentRotation += spins * 360 + randomAngle;
+  wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+  setTimeout(() => {
+    const normalized = ((-currentRotation % 360) + 360) % 360;
+    const falIndex = Math.floor(normalized / 36) % 10;
+    const fal = HAFEZ_FALS[falIndex];
+
+    const resultEl = $('fortuneResult');
+    resultEl.hidden = false;
+    resultEl.innerHTML = `
+      <h3>🍉 فال حافظ (${fal.title}) 🍉</h3>
+      <div class="verse">${fal.verse.replace(/\n/g, '<br>')}</div>
+      <div class="meaning">💡 پیام: ${fal.meaning}</div>
+    `;
+    btn.disabled = false;
+    sound('win');
+  }, 3700);
+}
+
+/* =========================================================
+   رویدادها
+   ========================================================= */
+$('opt-two').onclick = () => {
+  mode = 'two';
+  $('opt-two').classList.add('selected');
+  $('opt-single').classList.remove('selected');
+  $('singleOptions').hidden = true;
+};
+$('opt-single').onclick = () => {
+  mode = 'single';
+  $('opt-single').classList.add('selected');
+  $('opt-two').classList.remove('selected');
+  $('singleOptions').hidden = false;
+};
+$('opt-white').onclick = () => {
+  humanColor = 'white';
+  $('opt-white').classList.add('selected');
+  $('opt-black').classList.remove('selected');
+};
+$('opt-black').onclick = () => {
+  humanColor = 'black';
+  $('opt-black').classList.add('selected');
+  $('opt-white').classList.remove('selected');
+};
+document.querySelectorAll('[data-diff]').forEach(btn => {
+  btn.onclick = () => {
+    aiDepth = +btn.dataset.diff;
+    document.querySelectorAll('[data-diff]').forEach(b => b.classList.toggle('selected', b === btn));
+  };
+});
+
+$('startBtn').onclick = startGame;
+
+$('newBtn').onclick = () => {
+  if(game.history.length > 0 && !confirm('بازی جدید شروع شود؟')) return;
+  startGame();
+};
+$('menuBtn').onclick = () => {
+  aiThinking = false;
+  $('game-view').hidden = true;
+  $('start-view').hidden = false;
+  $('result-overlay').hidden = true;
+};
+$('resultAgain').onclick = () => startGame();
+$('resultMenu').onclick = () => {
+  $('result-overlay').hidden = true;
+  $('game-view').hidden = true;
+  $('start-view').hidden = false;
+};
+
+// گردونه فال
+function openFortune(){
+  buildWheel();
+  $('fortune-overlay').hidden = false;
+  $('fortuneResult').hidden = true;
+  $('spinBtn').disabled = false;
+}
+$('fortuneBtn').onclick = openFortune;
+$('fortuneBtn2').onclick = openFortune;
+$('spinBtn').onclick = spinWheel;
+$('closeFortune').onclick = () => { $('fortune-overlay').hidden = true; };
+
+// کلیک روی صفحه
+$('board').addEventListener('click', e => {
+  const cell = e.target.closest('.cell');
+  if(!cell) return;
+  onCellClick(+cell.dataset.idx);
+});
+
+// راه‌اندازی
+renderAll();
+</script>
+</body>
+</html>
